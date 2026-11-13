@@ -41,5 +41,5 @@ export function getBookingUrl({
     params.append("ninios", children.toString());
   }
 
-  return `https://reservas.ayresdecalafate.com/portal/${locale}?${params.toString()}#buscadorHorizontal`;
+  return `https://todoalojamiento.com/portal/${locale}?${params.toString()}#buscadorHorizontal`;
 }
