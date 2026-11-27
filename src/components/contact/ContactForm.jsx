@@ -2,101 +2,97 @@
 
 import React, { useRef, useState } from 'react';
 import styles from "./contact.module.css"
-import emailjs from '@emailjs/browser';
 import toast, { Toaster } from 'react-hot-toast';
 import { useTranslations } from 'next-intl';
 
 
-const serviceId = process.env.NEXT_PUBLIC_SERVICE_ID;
-const templateId = process.env.NEXT_PUBLIC_TEMPLATE_ID;
-const publicKey = process.env.NEXT_PUBLIC_PUBLIC_KEY;
+// Web3Forms (https://web3forms.com): la access key vive en .env
+// (NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY). Es pública por diseño.
+const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
+
+const toastOptions = {
+    style: {
+        border: '1px solid #713200',
+        padding: '16px',
+        color: '#713200',
+    },
+    iconTheme: {
+        primary: '#713200',
+        secondary: '#FFFAEE',
+    },
+};
 
 function Contact() {
     const t = useTranslations();
-    console.log("Contact renderizado");
     const form = useRef();
-    const [messageSent, setMessageSent] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
 
-    const sendEmail = (e) => {
+    const sendEmail = async (e) => {
         e.preventDefault();
         setIsLoading(true); // Activamos el estado de carga
 
-        emailjs.sendForm(
-            serviceId,
-            templateId,
-            form.current,
-            publicKey
-        )
-            .then((result) => {
-                console.log(result.text);
-                setMessageSent(true);
-                form.current.reset();
-                setIsLoading(false);
-                setTimeout(() => setMessageSent(false), 3000);
-                toast.success("Se ha enviado el mensaje correctamente", {
-                    style: {
-                        border: '1px solid #713200',
-                        padding: '16px',
-                        color: '#713200',
-                    },
-                    iconTheme: {
-                        primary: '#713200',
-                        secondary: '#FFFAEE',
-                    },
-                })
-            }, (error) => {
-                console.log(error.text);
-                setIsLoading(false);
-                toast.error("Ha ocurrido un error", {
-                    style: {
-                        border: '1px solid #713200',
-                        padding: '16px',
-                        color: '#713200',
-                    },
-                    iconTheme: {
-                        primary: '#713200',
-                        secondary: '#FFFAEE',
-                    },
-                })
+        const data = Object.fromEntries(new FormData(form.current).entries());
+
+        try {
+            // Web3Forms — sin backend ni SDK: POST directo con la access key
+            const res = await fetch("https://api.web3forms.com/submit", {
+                method: "POST",
+                headers: { "Content-Type": "application/json", Accept: "application/json" },
+                body: JSON.stringify({
+                    access_key: accessKey,
+                    subject: `Consulta web — ${data.nombre}`,
+                    from_name: "Ayres de Calafate (web)",
+                    ...data,
+                }),
             });
+            const json = await res.json();
+            if (!res.ok || !json.success) throw new Error(json.message);
+            form.current.reset();
+            toast.success("Se ha enviado el mensaje correctamente", toastOptions);
+        } catch {
+            toast.error("Ha ocurrido un error", toastOptions);
+        } finally {
+            setIsLoading(false);
+        }
     };
 
     return (
         <>
             <form className={styles.form} ref={form} onSubmit={sendEmail}>
+                {/* honeypot antispam de Web3Forms: oculto para humanos */}
+                <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: "none" }} />
                 <article className={styles.contactForm_inputs}>
                     <div className={styles.contactForm_input_container}>
                         <span>{t('name')}
                             <small>*</small>
                         </span>
-                        <input type="text" name="user_name" placeholder='Jhon Perez' required />
+                        <input type="text" name="nombre" placeholder='Jhon Perez' required />
                     </div>
                     <div className={styles.contactForm_input_container}>
                         <span>Email
                             <small>*</small>
                         </span>
-                        <input type="email" name="user_email" placeholder='ayresdecalafate@gmail.com' required />
+                        <input type="email" name="email" placeholder='ayresdecalafate@gmail.com' required />
                     </div>
                     <div className={styles.contactForm_input_container}>
                         <span>{t('phone')}
                             <small>*</small>
                         </span>
-                        <input type="tel" name="user_phone" placeholder='+549123654489' required />
+                        <input type="tel" name="telefono" placeholder='+549123654489' required />
                     </div>
                     <div className={styles.contactForm_input_container}>
                         <span>{t('message')}
                             <small>*</small>
                         </span>
-                        <textarea name="message" placeholder='Esribe tu mensaje aquí...' required></textarea>
+                        <textarea name="mensaje" placeholder='Esribe tu mensaje aquí...' required></textarea>
                     </div>
                     <div className={styles.contactForm_input_container}>
                         <span>{t('date_in')}</span>
-                        <input name="user_checkin" type="date" />
+                        <input name="check_in" type="date" />
                     </div>
                     <div className={styles.contactForm_input_container}>
                         <span>{t('date_out')}</span>
-                        <input name="user_checkout" type="date" />
+                        <input name="check_out" type="date" />
                     </div>
                 </article>
                 {!isLoading ? (
@@ -126,16 +122,6 @@ function Contact() {
                     </div>
                 )}
             </form>
-            {/* {messageSent && (
-                <CustomToast
-                    id="contactform-id"
-                    title="Formulario enviado."
-                    description="Nos contactaremos contigo lo antes posible."
-                    status="success"
-                    duration={5000}
-                    position="top-right"
-                />
-            )} */}
             <Toaster
                 position="bottom-center"
             />
