@@ -140,7 +140,7 @@ function Spa() {
               <p>{t('spa_armonia_desc')}</p>
               <div className={styles.treatment_footer}>
                 <span className={styles.treatment_time}>{t('spa_duration_40')}</span>
-                <span className={styles.treatment_price}>AR$ 92.000</span>
+                <span className={styles.treatment_price}>AR$ 75.000</span>
               </div>
               <a
                 aria-label={t('spa_reserve_now')}
@@ -173,8 +173,6 @@ function Spa() {
             <h3>{t('spa_notes_title')}</h3>
             <ul className={styles.notes_list}>
               <li>{t('spa_note_1hr')}</li>
-              <li>{t('spa_note_40min')}</li>
-              <li>{t('spa_note_30min')}</li>
               <li>{t('spa_note_turn')}</li>
               <li>{t('spa_note_advance')}</li>
               <li>{t('spa_note_professionals')}</li>
@@ -182,10 +180,7 @@ function Spa() {
               <li>{t('spa_note_max_duration')}</li>
             </ul>
             <div className={styles.card_warning}>
-              <strong>{t('spa_card_payment_warning').split(':')[0]}:</strong> {t('spa_card_payment_warning').split(':')[1]}
-            </div>
-            <div className={styles.card_warning}>
-              <strong>{t('spa_residents_warning').split(':')[0]}:</strong> {t('spa_residents_warning').split(':')[1]}
+              <strong>{t('spa_cash_residents_discount')}</strong>
             </div>
           </div>
         </section>
