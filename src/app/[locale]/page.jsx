@@ -16,7 +16,7 @@ export default function Home() {
     <>
       {/* ─── 1. HERO SECTION BOUTIQUE ─── */}
       <SectionHero
-        imageSrc="/images/aura.png"
+        imageSrc="/images/aura.webp"
         imageAlt={t('home_imgText')}
         label={t('home_hero_label')}
         title={t('home_imgText')}
