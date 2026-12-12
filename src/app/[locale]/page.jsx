@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useLocale } from 'next-intl';
 import { useTranslations } from 'next-intl';
 import HomeCarousel from "@/components/HomeCarousel/HomeCarousel";
+import PromoResidentes from "@/components/PromoResidentes/PromoResidentes";
 import SectionHero from "@/components/SectionHero/SectionHero";
 import { TransitionLink } from '@/components/TransitionLink';
 import { getBookingUrl } from "@/utils/booking";
@@ -106,6 +107,9 @@ export default function Home() {
 
         {/* ─── 4. NUESTRAS HABITACIONES ─── */}
         <Carrousel />
+
+        {/* ─── 4.1 PROMO RESIDENTES DE EL CALAFATE ─── */}
+        <PromoResidentes />
 
         {/* ─── 5. TEASER DE EXPERIENCIAS (SPA & RESTAURANTE) ─── */}
         <section className={styles.experiencesSection}>

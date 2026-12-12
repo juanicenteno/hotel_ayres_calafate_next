@@ -171,6 +171,15 @@
     "spa_note_adapt": "Las experiencias pueden adaptarse a necesidades específicas",
     "spa_note_max_duration": "El tiempo máximo de cada masaje es de 45 minutos, excepto el masaje para el Caminante con Menta de la Patagonia, cuya duración es de 30 minutos",
     "spa_cash_residents_discount": "PAGANDO CON EFECTIVO -10% DESCUENTO PARA RESIDENTES!",
+
+    "promo_res_eyebrow": "Promo especial",
+    "promo_res_title": "Residentes de El Calafate",
+    "promo_res_per_night": "por noche",
+    "promo_res_cta": "Reservas por WhatsApp",
+    "promo_res_cta_aria": "Reservar la promo para residentes de El Calafate por WhatsApp",
+    "promo_res_terms": "Sujeto a disponibilidad. No acumulable con otras promociones.",
+    "promo_res_img_alt": "Huésped mirando por la ventana de una habitación de Ayres de Calafate",
+    "promo_res_wpp_text": "Hola, soy residente de El Calafate y me gustaría consultar por la promo especial de USD 150 por noche.",
     "gallery_all": "Todas",
     "gallery_exterior": "Instalaciones"
 }

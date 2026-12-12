@@ -166,6 +166,15 @@
     "spa_note_adapt": "Experiences can be adapted to specific needs",
     "spa_note_max_duration": "The maximum duration of each massage is 45 minutes, except for the Mint Patagonia Hiker massage, which lasts 30 minutes",
     "spa_cash_residents_discount": "PAYING IN CASH: 10% DISCOUNT FOR RESIDENTS!",
+
+    "promo_res_eyebrow": "Special offer",
+    "promo_res_title": "El Calafate Residents",
+    "promo_res_per_night": "per night",
+    "promo_res_cta": "Book via WhatsApp",
+    "promo_res_cta_aria": "Book the El Calafate residents offer via WhatsApp",
+    "promo_res_terms": "Subject to availability. Cannot be combined with other offers.",
+    "promo_res_img_alt": "Guest looking out the window of a room at Ayres de Calafate",
+    "promo_res_wpp_text": "Hello, I am a resident of El Calafate and I would like to ask about the special offer of USD 150 per night.",
     "gallery_all": "All",
     "gallery_exterior": "Facilities"
 }

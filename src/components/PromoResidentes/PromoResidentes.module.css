@@ -1,0 +1,186 @@
+/* ════════════════════════════════════════════════════════════════════
+   PROMO RESIDENTES DE EL CALAFATE (adaptación de la placa de redes)
+════════════════════════════════════════════════════════════════════ */
+.promo {
+  --promo-bg: #181614;
+  --promo-gold: #d8bf8c;
+  --promo-text: #f6f1e8;
+
+  width: 90%;
+  margin: 4.5rem auto;
+  background-color: var(--promo-bg);
+  border: 1px solid rgba(191, 151, 102, 0.3);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+}
+
+.imageWrapper {
+  position: relative;
+  width: 100%;
+  height: 260px;
+}
+
+.imageWrapper img {
+  object-position: 30% 55%;
+}
+
+/* Funde la foto con el fondo oscuro, como en la placa */
+.imageWrapper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(24, 22, 20, 0) 45%, var(--promo-bg) 100%);
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 1.5rem 2.5rem;
+  margin-top: -2.5rem;
+}
+
+.eyebrow {
+  font-family: var(--font-montserrat);
+  color: var(--promo-gold);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.title {
+  font-family: var(--font-eb-garamond), serif;
+  color: var(--promo-text);
+  font-size: 2.2rem;
+  font-weight: 400;
+  line-height: 1.15;
+  margin-bottom: 1.25rem;
+  text-wrap: balance;
+}
+
+.price {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.75rem;
+  color: var(--promo-gold);
+  font-family: var(--font-montserrat);
+  line-height: 1;
+}
+
+.currency {
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+.amount {
+  font-size: 5.5rem;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+
+.perNight {
+  font-family: var(--font-lora), serif;
+  font-style: italic;
+  color: var(--promo-text);
+  font-size: 1.5rem;
+  margin: 0.5rem 0 1.75rem;
+}
+
+.cta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem 0.75rem;
+  background-color: var(--promo-gold);
+  color: var(--promo-bg);
+  font-family: var(--font-montserrat);
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 0.9rem 1.75rem;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.cta:hover {
+  background-color: var(--gold);
+  transform: translateY(-2px);
+}
+
+.ctaPhone {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.terms {
+  font-family: var(--font-montserrat);
+  color: rgba(246, 241, 232, 0.75);
+  font-size: 0.8rem;
+  margin-top: 1.25rem;
+  line-height: 1.5;
+}
+
+@media (min-width: 768px) {
+  .imageWrapper {
+    height: 340px;
+  }
+
+  .title {
+    font-size: 2.75rem;
+  }
+
+  .amount {
+    font-size: 6.5rem;
+  }
+}
+
+/* Desktop: foto a la izquierda, contenido a la derecha */
+@media (min-width: 1024px) {
+  .promo {
+    flex-direction: row;
+    min-height: 480px;
+  }
+
+  .imageWrapper {
+    width: 55%;
+    height: auto;
+  }
+
+  .imageWrapper::after {
+    background: linear-gradient(90deg, rgba(24, 22, 20, 0) 55%, var(--promo-bg) 100%);
+  }
+
+  .content {
+    width: 45%;
+    justify-content: center;
+    margin-top: 0;
+    padding: 3.5rem 2.5rem;
+  }
+
+  .title {
+    font-size: 3rem;
+  }
+
+  .amount {
+    font-size: 7.5rem;
+  }
+
+  .perNight {
+    font-size: 1.75rem;
+  }
+
+  .cta {
+    font-size: 1.05rem;
+    padding: 1rem 2rem;
+  }
+}
